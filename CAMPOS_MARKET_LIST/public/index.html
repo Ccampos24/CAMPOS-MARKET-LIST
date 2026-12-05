@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101820" />
+    <meta name="description" content="Sua lista de compras inteligente, simples e sempre com você." />
+    <title>Campos Market List</title>
+    <link rel="icon" type="image/jpeg" href="/assets/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main id="auth-view" class="auth-shell">
+      <section class="auth-card">
+        <img class="brand-logo" src="/assets/logo.jpg" alt="Campos Market List" />
+        <p class="eyebrow">COMPRAS MAIS INTELIGENTES</p>
+        <h1>Sua lista.<br /><span>Seu controle.</span></h1>
+        <p class="auth-copy">Organize os produtos, acompanhe os preços e saiba quanto está levando para o caixa.</p>
+        <form id="auth-form">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required />
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" minlength="6" required />
+          <button id="auth-submit" class="button button-primary full-width" type="submit">Entrar na minha lista <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="auth-message" class="feedback" aria-live="polite"></p>
+        <button id="auth-switch" class="text-button" type="button">Ainda não tem conta? <strong>Cadastre-se</strong></button>
+        <p class="privacy-note">Sua lista é privada e sincronizada com segurança.</p>
+      </section>
+      <aside class="auth-art" aria-label="Campos Market List">
+        <div class="art-glow"></div>
+        <div class="art-copy">
+          <span class="art-tag"><span class="live-dot"></span> SUA COMPRA, EM TEMPO REAL</span>
+          <h2>Do primeiro item<br />até o caixa.</h2>
+          <p>Marque o que já pegou e acompanhe o total da compra enquanto percorre os corredores.</p>
+          <div class="art-total"><span>VALOR NO CARRINHO</span><strong>R$ 128,40</strong><small>5 produtos adicionados</small></div>
+        </div>
+        <span class="art-mark">CAMPOS <i>MARKET LIST</i></span>
+      </aside>
+    </main>
+
+    <main id="app-view" class="app-shell" hidden>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Campos Market List, início">
+          <img src="/assets/logo.jpg" alt="" />
+          <span>CAMPOS <small>MARKET LIST</small></span>
+        </a>
+        <div class="topbar-right">
+          <span id="user-email" class="user-email"></span>
+          <button id="sign-out" class="button button-quiet" type="button">Sair</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">SUA LISTA DE COMPRAS</p>
+          <h1>Vamos às compras<span class="accent-dot">.</span></h1>
+          <p class="welcome-copy">Adicione seus produtos e acompanhe tudo enquanto estiver no mercado.</p>
+        </div>
+        <div class="today-badge"><span class="badge-icon">✓</span><span>LISTA<br /><strong>ORGANIZADA</strong></span></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumo da lista">
+        <article class="summary-card summary-main">
+          <span class="summary-icon cart-icon" aria-hidden="true">▱</span>
+          <div><p>TOTAL NO CARRINHO</p><strong id="cart-total">R$ 0,00</strong><small id="picked-count">0 produtos pegos</small></div>
+          <span class="summary-decoration" aria-hidden="true">R$</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-icon list-icon" aria-hidden="true">▤</span>
+          <div><p>TOTAL ESTIMADO</p><strong id="list-total">R$ 0,00</strong><small>Todos os produtos com preço</small></div>
+        </article>
+        <article class="summary-card">
+          <span class="summary-icon check-icon" aria-hidden="true">✓</span>
+          <div><p>PROGRESSO</p><strong id="progress-value">0/0</strong><small>Produtos já pegos</small></div>
+        </article>
+      </section>
+
+      <section class="list-panel">
+        <div class="panel-heading">
+          <div><h2>Minha lista</h2><p id="list-subtitle">Seus produtos para hoje</p></div>
+          <button id="clear-picked" class="text-button clear-button" type="button" hidden>Limpar pegos</button>
+        </div>
+        <form id="product-form" class="product-form">
+          <div class="field product-name-field">
+            <label for="product-name">Produto</label>
+            <input id="product-name" type="text" maxlength="100" placeholder="Ex.: Leite integral" required />
+          </div>
+          <div class="field quantity-field">
+            <label for="product-quantity">Quantidade</label>
+            <input id="product-quantity" type="number" min="1" max="999" step="1" value="1" required />
+          </div>
+          <div class="field unit-field">
+            <label for="product-unit">Unidade</label>
+            <select id="product-unit">
+              <option value="un">Unidade (un)</option>
+              <option value="kg">Quilograma (kg)</option>
+            </select>
+          </div>
+          <div class="field price-field">
+            <label id="product-price-label" for="product-price">Preço de cada un (R$)</label>
+            <input id="product-price" type="number" min="0" step="0.01" placeholder="0,00" />
+          </div>
+          <button id="add-product" class="button button-primary add-button" type="submit"><span aria-hidden="true">＋</span> Adicionar</button>
+        </form>
+        <p id="list-message" class="feedback" aria-live="polite"></p>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">＋</div>
+          <h3>Sua lista está vazia</h3>
+          <p>Adicione o primeiro produto e comece a organizar suas compras.</p>
+        </div>
+        <div id="product-list" class="product-list"></div>
+        <div class="list-footer"><span id="footer-count">0 produtos</span><span><span class="live-dot"></span> SINCRONIZADO</span></div>
+      </section>
+      <footer class="app-footer">Feito para facilitar suas compras. <strong>CAMPOS MARKET LIST</strong></footer>
+    </main>
+
+    <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+      <form id="edit-form" class="edit-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">EDITAR PRODUTO</p>
+            <h2 id="edit-title">Atualize sua lista</h2>
+          </div>
+          <button id="close-edit" class="dialog-close" type="button" aria-label="Fechar edição">×</button>
+        </div>
+        <p class="dialog-copy">Altere o nome, a quantidade, a unidade ou o preço.</p>
+        <div class="field">
+          <label for="edit-name">Nome do produto</label>
+          <input id="edit-name" type="text" maxlength="100" required />
+        </div>
+        <div class="dialog-grid">
+          <div class="field">
+            <label for="edit-quantity">Quantidade</label>
+            <input id="edit-quantity" type="number" min="1" max="999" step="1" required />
+          </div>
+          <div class="field">
+            <label for="edit-unit">Unidade</label>
+            <select id="edit-unit">
+              <option value="un">Unidade (un)</option>
+              <option value="kg">Quilograma (kg)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label id="edit-price-label" for="edit-price">Preço de cada un (R$)</label>
+          <input id="edit-price" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <p id="edit-message" class="feedback" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="cancel-edit" class="button button-quiet" type="button">Cancelar</button>
+          <button class="button button-primary dialog-save" type="submit">Salvar alterações</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
